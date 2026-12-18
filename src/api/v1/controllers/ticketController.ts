@@ -59,9 +59,9 @@ export const createTicket = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        // Extract validated data from request body
-        const { eventId, userId, quantity } = req.body;
-        const ticketData = { eventId, userId, quantity };
+        // The user ID comes from the verified token, not the request body
+        const { eventId, quantity } = req.body;
+        const ticketData = { eventId, userId: res.locals.uid, quantity };
 
         const newTicket: Ticket = await ticketService.createTicket(ticketData);
         res.status(HTTP_STATUS.CREATED).json(
