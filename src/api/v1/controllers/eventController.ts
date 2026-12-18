@@ -69,6 +69,7 @@ export const createEvent = async (
             date,
             ticketPrice,
             maxTickets,
+            organizerId: res.locals.uid,
         };
 
         const newEvent: Event = await eventService.createEvent(eventData);

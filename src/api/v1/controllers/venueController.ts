@@ -61,7 +61,13 @@ export const createVenue = async (
     try {
         // Extract validated data from request body
         const { name, address, city, capacity } = req.body;
-        const venueData = { name, address, city, capacity };
+        const venueData = {
+            name,
+            address,
+            city,
+            capacity,
+            createdBy: res.locals.uid,
+        };
 
         const newVenue: Venue = await venueService.createVenue(venueData);
         res.status(HTTP_STATUS.CREATED).json(
