@@ -9,10 +9,6 @@ export const ticketSchemas = {
                 "any.required": "Event ID is required",
                 "string.empty": "Event ID cannot be empty",
             }),
-            userId: Joi.string().required().messages({
-                "any.required": "User ID is required",
-                "string.empty": "User ID cannot be empty",
-            }),
             quantity: Joi.number().required().min(1).messages({
                 "any.required": "Quantity is required",
                 "number.min": "Quantity must be at least 1",
